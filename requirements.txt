@@ -1,0 +1,14 @@
+# EvalAI Core Requirements (Zero-budget, free open-source stack)
+# Core app runs immediately with Starlette + Uvicorn + stdlib SQLite + zero-dependency PDF/CSV export.
+# No paid services, cloud databases, or API keys are required.
+
+starlette>=0.38.0
+uvicorn>=0.30.0
+httpx>=0.27.0
+psutil>=5.9.0
+
+# Optional analytics / testing enhancements (recommended for development)
+# pandas>=2.2.0
+# scikit-learn>=1.5.0
+# pytest>=8.0.0
+# reportlab>=4.2.0

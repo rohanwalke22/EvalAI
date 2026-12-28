@@ -1,0 +1,15 @@
+{
+  "name": "evalai-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "EvalAI — Universal AI Evaluation, Benchmarking & Comparison Platform (Vite static build for GitHub Pages)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

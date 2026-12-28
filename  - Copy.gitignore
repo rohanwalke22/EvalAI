@@ -1,0 +1,22 @@
+# Secrets — never commit
+.env
+.evalai_secrets.json
+.evalai_secrets.tmp
+
+# Local data
+data/
+*.db
+
+# Build output and dependencies
+node_modules/
+dist/
+
+# Caches and editor files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
+.idea/
+.vscode/
