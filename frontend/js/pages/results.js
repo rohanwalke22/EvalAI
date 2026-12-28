@@ -8,7 +8,7 @@ export async function renderResults(container, { navigate, state }) {
     return;
   }
 
-  let runId = state.selectedRunId && runs.some((r) => r.id === state.selectedRunId) ? state.selectedRunId : runs[0].id;
+  let runId = state.selectedRunId && runs.some((r) => r.id === state.selectedRunId) ? state.selectedRunId : (runs.find((r) => !r.is_demo) || runs[0]).id;
   state.selectedRunId = runId;
   const run = await api.getRun(runId);
   const summ = run.summary || {};

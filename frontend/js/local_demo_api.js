@@ -5,6 +5,7 @@ import { CATEGORIES, DEFAULT_THRESHOLDS, DEFAULT_WEIGHTS, computeOverall, scoreR
 import { demoGenerate } from "./engine/demo.js";
 import { comparisonCsv, runCsv, runPdf } from "./engine/reports.js";
 import * as seed from "./engine/seed_data.js";
+import { LAPTOP_RUN } from "./engine/laptop_result.js";
 
 const STORAGE_KEY = "evalai_static_state_v2";
 const VERSION = "1.0.0";
@@ -159,6 +160,14 @@ function demoRun({ id, name, suite, cases, conn, categories, config, settings })
 // ---------- State ----------
 const connectionView = (c) => ({ ...c, has_api_key: false, api_key_masked: "", api_key_source: "none" });
 
+// Added once per browser, so it stays deleted if the visitor deletes it.
+function addSavedResult(st) {
+  if (st.savedResultAdded) return false;
+  if (!st.runs.some((r) => r.id === LAPTOP_RUN.id)) st.runs.push(clone(LAPTOP_RUN));
+  st.savedResultAdded = true;
+  return true;
+}
+
 function addStarterData(st) {
   const now = nowIso();
   for (const c of seed.STARTER_CONNECTIONS) {
@@ -186,6 +195,7 @@ function addStarterData(st) {
       settings: defaultSettings(),
     }));
   }
+  addSavedResult(st);
   return st;
 }
 
@@ -194,7 +204,12 @@ let memoryState = null; // fallback when localStorage is unavailable (private mo
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) {
+      const st = JSON.parse(raw);
+      // Browsers that opened the site before the saved result existed get it now.
+      if (addSavedResult(st)) try { saveState(st); } catch {}
+      return st;
+    }
   } catch {}
   if (memoryState) return clone(memoryState);
   const fresh = addStarterData({ settings: defaultSettings(), connections: [], suites: [], runs: [] });
@@ -337,6 +352,7 @@ export const localDemoApi = {
   }),
   clearSecrets: async () => ({ status: "cleared" }),
   resetDemo: async () => mutate((st) => {
+    st.savedResultAdded = false;
     addStarterData(st);
     return { status: "seeded" };
   }),
